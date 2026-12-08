@@ -1,0 +1,26 @@
+
+# Data processing
+pandas
+numpy
+
+# Visualization
+matplotlib
+seaborn
+
+# Statistical analysis
+scipy
+
+# File processing
+openpyxl
+
+# AI integration
+google-genai
+
+# Web application
+streamlit
+
+# Environment variables
+python-dotenv
+
+# PDF generation
+reportlab

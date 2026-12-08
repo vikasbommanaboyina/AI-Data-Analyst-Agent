@@ -1,0 +1,42 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+analyst_env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# SQLite databases
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
+
+# Uploaded datasets
+data/*
+!data/.gitkeep
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
