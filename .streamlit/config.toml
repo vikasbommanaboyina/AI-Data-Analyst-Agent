@@ -1,7 +1,7 @@
 
 [server]
 
-maxUploadSize = 100
+maxUploadSize = 20
 
 [theme]
 

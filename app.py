@@ -1,6 +1,8 @@
 
-import io
 import os
+import io
+import hmac
+
 from pathlib import Path
 
 import pandas as pd
@@ -8,12 +10,84 @@ import streamlit as st
 
 from dotenv import load_dotenv
 
+
+# Load local environment variables
+load_dotenv()
+
+
+# Load Streamlit Cloud secrets into environment
+secret_names = [
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "AGENT_MEMORY_DB",
+    "APP_ENV",
+    "APP_PASSWORD"
+]
+
+for secret_name in secret_names:
+
+    try:
+        secret_value = st.secrets.get(secret_name)
+
+    except Exception:
+        secret_value = None
+
+    if secret_value and not os.getenv(secret_name):
+
+        os.environ[secret_name] = str(secret_value)
+
+
+# Configure application
+st.set_page_config(
+    page_title="AI Data Analyst",
+    page_icon="📊",
+    layout="wide"
+)
+
+
+# Production access protection
+app_environment = os.getenv(
+    "APP_ENV",
+    "development"
+).lower()
+
+if app_environment == "production":
+
+    expected_password = os.getenv("APP_PASSWORD")
+
+    if not expected_password:
+
+        st.error(
+            "Application access password is not configured."
+        )
+
+        st.stop()
+
+    entered_password = st.text_input(
+        "Enter application access password",
+        type="password"
+    )
+
+    if not entered_password or not hmac.compare_digest(
+        entered_password,
+        expected_password
+    ):
+
+        st.warning(
+            "Access restricted. Enter the correct password."
+        )
+
+        st.stop()
+
+
+# Import agent modules only after secrets are loaded
 from agent.brain import (
     DataAnalystAgent,
     generate_dataset_fingerprint
 )
 
 from agent.memory import ConversationMemory
+
 
 
 # ====================================
@@ -407,7 +481,7 @@ with st.sidebar:
     uploaded_file = st.file_uploader(
         "Upload your dataset",
         type=["csv", "xlsx"],
-        max_upload_size=100,
+        max_upload_size=20,
         key="dataset_uploader"
     )
 
