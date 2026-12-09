@@ -219,6 +219,10 @@ class DataAnalystAgent:
             / self.session_id
         )
 
+        self.visualization_dir.mkdir(
+        parents=True,
+        exist_ok=True
+        )
 
         # --------------------------------
         # 5. RESTORE PREVIOUS CHAT HISTORY
